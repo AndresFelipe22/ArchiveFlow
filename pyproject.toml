@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "archiveflow"
+version = "0.1.0"
+description = "Curacion, archivado y subida automatizada de backups con CLI, GUI y soporte para n8n."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Felipe" }
+]
+dependencies = [
+  "ttkbootstrap>=1.10.1,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+]
+
+[project.scripts]
+archiveflow = "backup_curator.cli:main"
+archiveflow-gui = "backup_curator.ui.app:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

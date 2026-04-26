@@ -1,0 +1,78 @@
+{
+  "default_profile": "curacion_mensual",
+  "profiles": [
+    {
+      "name": "curacion_mensual",
+      "mode": "curate_monthly",
+      "root_path": "C:\\Ruta\\Real\\Backups\\n8n",
+      "recursive": true,
+      "patterns": [
+        "*.nb3",
+        "*.tmp",
+        "*.sql.gz"
+      ],
+      "month_selection": {
+        "kind": "all",
+        "value": 1
+      },
+      "match_month_folders": false,
+      "keep_per_month": 3,
+      "report_dir": "reports",
+      "archive": {
+        "enabled": false,
+        "scope": "processed_folders",
+        "format_preference": "auto",
+        "password": "",
+        "overwrite": true
+      },
+      "upload": {
+        "enabled": false,
+        "provider": "aws_cli",
+        "scope": "remaining_files",
+        "command_path": "aws",
+        "destination": "s3://mi-bucket/backups/n8n",
+        "region": "us-east-1",
+        "fastglacier_account": "",
+        "fastglacier_password": "",
+        "extra_args": [
+          "--storage-class",
+          "DEEP_ARCHIVE"
+        ]
+      }
+    },
+    {
+      "name": "bigdata_mes_actual",
+      "mode": "delete_month_from_subfolders",
+      "root_path": "C:\\Ruta\\Real\\Backups\\bigdata",
+      "recursive": true,
+      "patterns": [
+        "*.sql.gz"
+      ],
+      "month_selection": {
+        "kind": "current",
+        "value": 1
+      },
+      "match_month_folders": false,
+      "keep_per_month": 3,
+      "report_dir": "reports",
+      "archive": {
+        "enabled": false,
+        "scope": "processed_folders",
+        "format_preference": "auto",
+        "password": "",
+        "overwrite": true
+      },
+      "upload": {
+        "enabled": false,
+        "provider": "fastglacier_cli",
+        "scope": "remaining_files",
+        "command_path": "C:\\Program Files\\FastGlacier\\glacier-con.exe",
+        "destination": "MiVault/backups-bigdata",
+        "region": "us-east-1",
+        "fastglacier_account": "mi-cuenta-fastglacier",
+        "fastglacier_password": "",
+        "extra_args": []
+      }
+    }
+  ]
+}
